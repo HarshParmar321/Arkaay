@@ -1,0 +1,214 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Arkaay Analytics Design System
+   Colors: Off-white background, deep charcoal text, warm gray-blue accent
+   All colors in HSL
+*/
+
+@layer base {
+  :root {
+    /* Arkaay // Nightfall Ops palette */
+    --background: 231 59% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 232 50% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 232 50% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 262 83% 66%;
+    --primary-foreground: 224 64% 12%;
+
+    --secondary: 210 40% 18%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 225 32% 18%;
+    --muted-foreground: 223 14% 72%;
+
+    --accent: 171 75% 55%;
+    --accent-foreground: 224 64% 12%;
+
+    --destructive: 0 84% 63%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 226 38% 22%;
+    --input: 226 38% 22%;
+    --ring: 262 83% 66%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar tones */
+    --sidebar-background: 232 52% 7%;
+    --sidebar-foreground: 210 40% 92%;
+    --sidebar-primary: 262 83% 66%;
+    --sidebar-primary-foreground: 224 64% 12%;
+    --sidebar-accent: 226 38% 20%;
+    --sidebar-accent-foreground: 210 40% 92%;
+    --sidebar-border: 226 38% 24%;
+    --sidebar-ring: 262 83% 66%;
+
+    --cursor-x: 50%;
+    --cursor-y: 50%;
+    --cursor-opacity: 0.1;
+  }
+
+  .dark {
+    --background: 232 52% 7%;
+    --foreground: 210 40% 98%;
+
+    --card: 232 50% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 232 50% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 262 83% 66%;
+    --primary-foreground: 224 64% 12%;
+
+    --secondary: 210 40% 18%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 225 32% 18%;
+    --muted-foreground: 223 14% 72%;
+
+    --accent: 171 75% 55%;
+    --accent-foreground: 224 64% 12%;
+
+    --destructive: 0 62% 46%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 226 38% 22%;
+    --input: 226 38% 22%;
+    --ring: 262 83% 66%;
+
+    --sidebar-background: 232 52% 7%;
+    --sidebar-foreground: 210 40% 92%;
+    --sidebar-primary: 262 83% 66%;
+    --sidebar-primary-foreground: 224 64% 12%;
+    --sidebar-accent: 226 38% 20%;
+    --sidebar-accent-foreground: 210 40% 92%;
+    --sidebar-border: 226 38% 24%;
+    --sidebar-ring: 262 83% 66%;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    background:
+      radial-gradient(circle at 20% -10%, hsl(var(--accent) / 0.3) 0%, transparent 55%),
+      radial-gradient(circle at 80% 0%, hsl(var(--primary) / 0.28) 0%, transparent 45%),
+      radial-gradient(circle at 50% 120%, hsl(var(--secondary) / 0.35) 0%, transparent 55%),
+      linear-gradient(160deg, hsl(var(--background)) 0%, hsl(var(--background)) 45%, hsl(var(--secondary)) 100%);
+    background-attachment: fixed;
+    font-family: "Prompt", "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cpath fill='rgba(255,255,255,0.03)' d='M0 160L160 0H80L0 80z'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    mix-blend-mode: screen;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      450px circle at var(--cursor-x) var(--cursor-y),
+      hsl(var(--primary) / 0.4),
+      transparent 70%
+    );
+    opacity: var(--cursor-opacity);
+    transition: opacity 0.3s ease;
+    mix-blend-mode: screen;
+  }
+
+  ::selection {
+    background-color: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+  }
+}
+
+/* Scroll fade-in animation */
+@layer utilities {
+  .glass-panel {
+    @apply rounded-3xl border border-border/70 bg-card/70 shadow-[0_0_40px_rgba(124,58,237,0.15)] backdrop-blur;
+  }
+
+  .section-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.4em] text-accent/80;
+  }
+
+  .section-heading {
+    @apply text-3xl md:text-5xl font-semibold text-foreground tracking-tight;
+  }
+
+  .neon-title {
+    text-shadow:
+      0 0 20px hsl(var(--primary) / 0.45),
+      0 0 48px hsl(var(--primary) / 0.25);
+  }
+
+  .glow-ring {
+    background:
+      conic-gradient(from 180deg at 50% 50%, hsl(var(--primary)) 0deg, hsl(var(--accent)) 160deg, transparent 320deg);
+    @apply rounded-full p-[1px];
+  }
+
+  .card-glow:hover {
+    box-shadow: 0 0 45px hsl(var(--primary) / 0.2);
+  }
+
+  .hover-lift {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-8px) scale(1.02);
+  }
+
+  .xp-grid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(transparent 96%, hsl(var(--border)) 97%), linear-gradient(90deg, transparent 96%, hsl(var(--border)) 97%);
+    background-size: 140px 140px;
+    opacity: 0.1;
+    pointer-events: none;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
